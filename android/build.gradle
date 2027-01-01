@@ -48,7 +48,7 @@ def onnxruntimeVersion = {
 }()
 
 allprojects {
-  ext { VersionNumber = VersionNumber }
+ ext.set("VersionNumber", VersionNumber)
     configurations.all {
         resolutionStrategy {
             // onnxruntime-react-native floats this at latest.integration; ship the AAR it was released with.
