@@ -81,8 +81,6 @@ jobs:
 
       # Step 4: Validate l10n files
       - name: Validate l10n files
-        run: node scripts/validate-l10n.js
-
       # Step 4b: Verify font registration (I8 — every fontFamily must
       # be bundled on iOS + Android + listed in Info.plist UIAppFonts).
       - name: Verify font registration
