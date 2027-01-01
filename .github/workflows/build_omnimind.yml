@@ -28,11 +28,12 @@ jobs:
       - name: Patch WatermelonDB for RN 0.77+ & AGP 8+
         run: |
           python3 -c '
-          import glob
+          import glob, re
           for path in glob.glob("node_modules/@nozbe/watermelondb/native/android/src/main/java/**/*.java", recursive=True):
               with open(path, "r") as f:
                   s = f.read()
-              s2 = s.replace("BuildConfig.DEBUG", "false").replace("onCatalystInstanceDestroy", "invalidate")
+              s2 = s.replace("BuildConfig.DEBUG", "false")
+              s2 = re.sub(r"@Override\s+public\s+void\s+onCatalystInstanceDestroy\s*\(\)", "public void onCatalystInstanceDestroy()", s2)
               if s != s2:
                   with open(path, "w") as f:
                       f.write(s2)
