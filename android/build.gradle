@@ -1,3 +1,12 @@
+class VersionNumber implements Comparable<VersionNumber> {
+    int major, minor, micro
+    VersionNumber(int ma, int mi, int mc) { major = ma; minor = mi; micro = mc }
+    static VersionNumber parse(String v) {
+        def p = (v ?: "0.0.0").replaceAll("[^0-9.]", "").tokenize(".")
+        return new VersionNumber(p.size() > 0 ? p[0].toInteger() : 0, p.size() > 1 ? p[1].toInteger() : 0, p.size() > 2 ? p[2].toInteger() : 0)
+    }
+    int compareTo(VersionNumber o) { return (major <=> o.major) ?: (minor <=> o.minor) ?: (micro <=> o.micro) }
+}
 buildscript {
     ext {
         buildToolsVersion = "37.0.0"
@@ -6,7 +15,7 @@ buildscript {
         targetSdkVersion = 36
         ndkVersion = "27.3.13750724"
         kotlinVersion = "2.2.0"
-        reactNativeWebRTCVersian = "111.01.1"
+        reactNativeWebRTCVersion = "111.01.1"
     }
     repositories {
         google()
@@ -39,7 +48,7 @@ def onnxruntimeVersion = {
 }()
 
 allprojects {
-    ext { VersionNumber = org.gradle.util.VersionNumber }
+  ext { VersionNumber = VersionNumber }
     configurations.all {
         resolutionStrategy {
             // onnxruntime-react-native floats this at latest.integration; ship the AAR it was released with.
