@@ -32,7 +32,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK & NDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install NDK & CMake
         run: sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
