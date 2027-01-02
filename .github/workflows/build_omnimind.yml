@@ -5,6 +5,10 @@ on:
   push:
     branches: [ main, master ]
 
+concurrency:
+  group: build-omnimind-apk
+  cancel-in-progress: true
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -59,7 +63,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             node_modules/llama.rn/android/.cxx
-          key: gradle-cxx-${{ runner.os }}-${{ hashFiles('/build.gradle', '/yarn.lock') }}
+          key: gradle-cxx-${{ runner.os }}-${{ hashFiles('**/build.gradle', '**/yarn.lock') }}
           restore-keys: |
             gradle-cxx-${{ runner.os }}-
 
@@ -81,7 +85,7 @@ jobs:
             ~/.gradle/caches
             ~/.gradle/wrapper
             node_modules/llama.rn/android/.cxx
-          key: gradle-cxx-${{ runner.os }}-${{ hashFiles('/build.gradle', '/yarn.lock') }}-${{ github.run_id }}
+          key: gradle-cxx-${{ runner.os }}-${{ hashFiles('**/build.gradle', '**/yarn.lock') }}-${{ github.run_id }}
 
       - name: Upload Omnimind APK
         uses: actions/upload-artifact@v4
